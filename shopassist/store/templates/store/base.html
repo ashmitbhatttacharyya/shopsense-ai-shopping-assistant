@@ -1,0 +1,43 @@
+{% load static %}<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script><meta name="csrf" content="{{ csrf_token }}">
+<title>{% block title %}ShopSense — AI Shopping Assistant{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head><body>{% include "store/_sprite.html" %}
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="{% url 'home' %}"><span class="logo-mark">✦</span>Shop<b class="lg">Sense</b></a>
+  <form class="nav-search" action="{% url 'home' %}"><input name="q" value="{{ q|default:'' }}" placeholder="Search products, brands…"><button aria-label="Search">🔍</button></form>
+  <nav class="nav-links"><button id="theme" class="icon-btn" aria-label="Toggle theme">🌙</button>
+    {% if user.is_authenticated %}
+      {% if user.is_staff %}<a href="{% url 'panel' %}">Dashboard</a>{% endif %}
+      <a href="{% url 'orders' %}">Orders</a>
+      <a class="cart-link" href="{% url 'cart' %}">🛒<span id="cartBadge" class="badge" {% if not cart_count %}hidden{% endif %}>{{ cart_count }}</span></a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost sm">Logout ({{ user.username }})</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Log in</a><a class="btn sm" href="{% url 'register' %}">Sign up</a>
+    {% endif %}
+  </nav>
+</div></header>
+{% if messages %}<div class="wrap">{% for m in messages %}<div class="flash {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="foot"><div class="wrap fgrid">
+<div><a class="logo" href="/"><span class="logo-mark">✦</span>Shop<b class="lg">Sense</b></a><p class="muted">Shop by simply asking. An AI assistant that finds, compares and recommends the right product for your budget.</p></div>
+<div><h4>Shop</h4>{% for c in categories|slice:":4" %}<a href="/?cat={{ c.id }}#shop">{{ c.category_name }}</a>{% endfor %}<a href="/#shop">All products</a></div>
+<div><h4>Account</h4><a href="{% url 'orders' %}">My orders</a><a href="{% url 'cart' %}">Cart</a><a href="{% url 'login' %}">Log in</a></div>
+<div><h4>Built with</h4><span>Django · MySQL</span><span>scikit-learn NLP</span><span>Euphoria GenX Internship</span></div>
+</div><div class="wrap copy">© 2026 ShopSense · AI Shopping Assistant</div></footer>
+
+<button id="chatFab" class="fab" aria-label="Open assistant">✦<span class="fab-ping"></span></button>
+<section id="chat" class="chat" hidden>
+  <div class="chat-head"><div class="avatar">✦</div><div><b>ShopSense Assistant</b><small>● Online · replies in seconds</small></div><button id="chatClose" aria-label="Close">✕</button></div>
+  <div id="msgs" class="msgs"></div>
+  <div id="chips" class="chips"><button>Laptop under 50000 for coding</button><button>Best running shoes under 3000</button><button>Phone under 15000</button><button>Compare headphones</button></div>
+  <form id="chatForm" class="chat-in"><input id="chatInput" autocomplete="off" placeholder="Ask for anything… e.g. watch under 5000"><button class="send" aria-label="Send">➤</button></form>
+</section>
+<div id="toast" class="toast" hidden></div>
+<script>window.URLS={chat:"{% url 'chat' %}",login:"{% url 'login' %}"};</script>
+<script src="{% static 'store/app.js' %}"></script>
+</body></html>

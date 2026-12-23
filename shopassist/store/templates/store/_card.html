@@ -1,0 +1,12 @@
+<article class="card rv" style="--h:{{ p.hue }}" data-price="{{ p.price|floatformat:"0g" }}" data-rating="{{ p.rating }}">
+  <a class="art" href="{% url 'product' p.id %}"><svg class="pimg " viewBox="0 0 200 160"><use href="#a-{{ p.art }}"/></svg>
+    {% if p.stock <= 5 %}<i class="tag warn">{% if p.stock %}Only {{ p.stock }} left{% else %}Sold out{% endif %}</i>{% elif p.rating >= 4.5 %}<i class="tag top">★ Top rated</i>{% endif %}</a>
+  <button class="heart" data-heart="{{ p.id }}" aria-label="Wishlist">♡</button>
+  <div class="card-b">
+    <small class="muted">{{ p.brand }} · {{ p.category.category_name }}</small>
+    <h3><a href="{% url 'product' p.id %}">{{ p.title }}</a></h3>
+    <div class="rate">{% if p.rating %}<b>★ {{ p.rating }}</b><span class="muted"> / 5</span>{% else %}<span class="muted">New arrival</span>{% endif %}</div>
+    <div class="row"><strong class="price">₹{{ p.price|floatformat:"0g" }}</strong>
+      <button class="btn sm" data-add="{{ p.id }}" {% if not p.stock %}disabled{% endif %}>Add to cart</button></div>
+  </div>
+</article>

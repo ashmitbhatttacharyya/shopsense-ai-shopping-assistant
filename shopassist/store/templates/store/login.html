@@ -1,0 +1,8 @@
+{% extends "store/base.html" %}
+{% block title %}Log in — ShopSense{% endblock %}
+{% block content %}
+<section class="auth"><div class="blob b1"></div><div class="blob b2"></div>
+<form class="auth-card" method="post">{% csrf_token %}<div class="logo-mark big">✦</div><h1>Welcome back</h1><p class="muted">Log in to continue shopping</p>
+{{ form.non_field_errors }}{% for f in form %}<label>{{ f.label }}{{ f }}{% for e in f.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>{% endfor %}
+<button class="btn lg block">Log in</button><a href="{% url 'register' %}">New here? Create an account</a></form></section>
+{% endblock %}

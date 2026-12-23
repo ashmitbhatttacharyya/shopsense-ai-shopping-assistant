@@ -1,0 +1,12 @@
+{% extends "store/base.html" %}
+{% block title %}Admin dashboard — ShopSense{% endblock %}
+{% block content %}
+<section class="wrap sec"><div class="sec-h"><h1>Admin dashboard</h1><div><a class="btn sm" href="/admin/store/product/add/">＋ Add product</a> <a class="btn ghost sm" href="/admin/">Django admin</a></div></div>
+<div class="kpis">{% for k, v in kpi %}<div class="kpi"><small>{{ k }}</small><b>{{ v }}</b></div>{% endfor %}</div>
+<div class="two">
+  <div class="panel-box"><h3>What customers ask (intents)</h3>{% for i in intents %}<div class="bar"><span>{{ i.intent }}</span><div><i style="width:{% widthratio i.n imax 100 %}%"></i></div><b>{{ i.n }}</b></div>{% empty %}<p class="muted">No chats yet.</p>{% endfor %}
+    <h3 class="mt">Most asked categories</h3>{% for c in cats %}<div class="bar"><span>{{ c.category }}</span><div><i style="width:{% widthratio c.n cmax 100 %}%"></i></div><b>{{ c.n }}</b></div>{% empty %}<p class="muted">—</p>{% endfor %}</div>
+  <div class="panel-box"><h3>Unanswered questions</h3>{% for l in unanswered %}<div class="un">“{{ l.query_text }}”<small class="muted">{{ l.asked_on|timesince }} ago</small></div>{% empty %}<p class="muted">Everything was answered 🎉</p>{% endfor %}</div></div>
+<div class="panel-box mt"><h3>Catalogue {% if low %}<i class="tag warn">{{ low }} low stock</i>{% endif %}</h3><div class="tbl"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+{% for p in products %}<tr><td>{{ p.title }}</td><td>{{ p.category }}</td><td>₹{{ p.price|floatformat:"0g" }}</td><td><i class="tag {% if p.stock <= 5 %}warn{% else %}ok{% endif %}">{{ p.stock }}</i></td><td><a href="/admin/store/product/{{ p.id }}/change/">Edit</a></td></tr>{% endfor %}</table></div></div></section>
+{% endblock %}

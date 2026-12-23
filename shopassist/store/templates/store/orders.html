@@ -1,0 +1,9 @@
+{% extends "store/base.html" %}
+{% block title %}My orders — ShopSense{% endblock %}
+{% block content %}
+<section class="wrap sec narrow"><div class="sec-h"><h1>My orders</h1></div>
+{% for o in orders %}<div class="panel-box order"><div class="row"><div><b>Order #{{ o.id }}</b><small class="muted"> · {{ o.ordered_on|date:"d M Y, H:i" }}</small></div><span class="status {{ o.status }}">{{ o.status }}</span></div>
+  <ul>{% for i in o.items.all %}<li>{{ i.product.title }} × {{ i.qty }}<span>₹{{ i.unit_price|floatformat:"0g" }}</span></li>{% endfor %}</ul>
+  <div class="row tot"><span>Total</span><b>₹{{ o.total|floatformat:"0g" }}</b></div></div>
+{% empty %}<p class="empty">No orders yet. <a href="{% url 'home' %}">Browse products →</a></p>{% endfor %}</section>
+{% endblock %}

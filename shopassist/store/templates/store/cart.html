@@ -1,0 +1,16 @@
+{% extends "store/base.html" %}
+{% block title %}Your cart — ShopSense{% endblock %}
+{% block content %}
+<section class="wrap sec"><div class="sec-h"><h1>Your cart</h1></div>
+{% if items %}<div class="cart-grid"><div class="panel-box">
+  {% for i in items %}<div class="line" style="--h:{{ i.p.hue }}"><div class="mini"><svg class="pimg " viewBox="0 0 200 160"><use href="#a-{{ i.p.art }}"/></svg></div>
+    <div class="grow"><b>{{ i.p.title }}</b><small class="muted">{{ i.p.brand }} · ₹{{ i.p.price|floatformat:"0g" }}</small></div>
+    <form method="post" action="{% url 'cart_update' i.p.id %}" class="qty">{% csrf_token %}<button name="action" value="dec">−</button><span>{{ i.qty }}</span><button name="action" value="inc">+</button></form>
+    <b class="w90">₹{{ i.line|floatformat:"0g" }}</b>
+    <form method="post" action="{% url 'cart_update' i.p.id %}">{% csrf_token %}<button class="x" name="action" value="rm" aria-label="Remove">✕</button></form></div>{% endfor %}</div>
+  <form class="panel-box sum" method="post" action="{% url 'place_order' %}">{% csrf_token %}
+    <h3>Order summary</h3><div class="row"><span>Subtotal</span><b>₹{{ total|floatformat:"0g" }}</b></div><div class="row"><span>Delivery</span><b class="ok-t">Free</b></div>
+    <div class="row tot"><span>Total</span><b>₹{{ total|floatformat:"0g" }}</b></div>
+    <textarea name="address" required rows="3" placeholder="Delivery address"></textarea><button class="btn lg block">Place order</button></form></div>
+{% else %}<p class="empty">Your cart is empty. <a href="{% url 'home' %}">Start shopping →</a></p>{% endif %}</section>
+{% endblock %}

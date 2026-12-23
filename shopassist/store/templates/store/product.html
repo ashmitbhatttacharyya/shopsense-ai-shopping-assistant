@@ -1,0 +1,23 @@
+{% extends "store/base.html" %}
+{% block title %}{{ p.title }} — ShopSense{% endblock %}
+{% block content %}
+<section class="wrap sec"><a class="muted" href="{% url 'home' %}">← Back to shop</a>
+<div class="detail" style="--h:{{ p.hue }}">
+  <div class="big-art"><svg class="pimg " viewBox="0 0 200 160"><use href="#a-{{ p.art }}"/></svg></div>
+  <div class="info"><small class="pill dark">{{ p.category.category_name }}</small><h1>{{ p.title }}</h1>
+    <p class="muted">by <b>{{ p.brand }}</b> · {% if p.rating %}<b>★ {{ p.rating }}</b> ({{ reviews|length }} reviews){% else %}No reviews yet{% endif %}</p>
+    <div class="price xl">₹{{ p.price|floatformat:"0g" }}</div>
+    <p>{{ p.description }}</p>
+    <p>{% if p.stock > 5 %}<i class="tag ok">In stock</i>{% elif p.stock %}<i class="tag warn">Only {{ p.stock }} left</i>{% else %}<i class="tag bad">Out of stock</i>{% endif %}</p>
+    <div class="row left"><button class="btn lg" data-add="{{ p.id }}" {% if not p.stock %}disabled{% endif %}>🛒 Add to cart</button>
+    <button class="btn ghost lg" data-ask="Compare {{ p.title }} with similar {{ p.category.category_name }}">✦ Ask ShopSense</button></div>
+    <div class="perks"><span>🚚 Free delivery</span><span>↩️ Easy 7-day returns</span><span>🔒 Secure checkout</span></div>
+  </div></div></section>
+<section class="wrap sec"><div class="sec-h"><h2>You may also like</h2></div><div class="grid">{% for p in similar %}{% include "store/_card.html" %}{% endfor %}</div></section>
+<section class="wrap sec narrow"><div class="sec-h"><h2>Reviews</h2></div>
+  {% if user.is_authenticated %}<form class="panel-box" method="post" action="{% url 'review' p.id %}">{% csrf_token %}
+    <label>Your rating <select name="rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
+    <input name="comment" maxlength="300" placeholder="Share your experience…"><button class="btn">Submit</button></form>{% endif %}
+  {% for r in reviews %}<div class="review"><b>{{ r.user.username }}</b> <span class="star">{% for i in "12345"|slice:r.rating %}★{% endfor %}</span><p>{{ r.comment }}</p></div>{% empty %}<p class="muted">Be the first to review this product.</p>{% endfor %}
+</section>
+{% endblock %}

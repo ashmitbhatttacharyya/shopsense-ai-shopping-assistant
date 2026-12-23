@@ -1,0 +1,61 @@
+{% extends "store/base.html" %}
+{% block content %}
+{% if not q and not active_cat %}
+<section class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="grid-bg"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-l">
+      <span class="pill">✦ Powered by AI · Replies in &lt; 3 seconds</span>
+      <h1>Shopping, <em>simplified</em> by conversation.</h1>
+      <p>Skip the filters and twelve open tabs. Tell ShopSense what you need and your budget — get a short list of the best picks, with reasons.</p>
+      <form id="heroForm" class="hero-box"><span>✦</span><input id="heroInput" autocomplete="off" placeholder="a laptop under 50,000 for coding and travel"><button class="btn">Ask ShopSense</button></form>
+      <div class="try">Try: <button data-ask="Best running shoes under 3000">running shoes</button><button data-ask="Phone under 15000">phone under 15k</button><button data-ask="Compare headphones">compare headphones</button></div>
+      <div class="hero-stats"><div><b data-count="{{ products|length }}">0</b>products</div><div><b>4.6★</b>avg. rating</div><div><b>&lt;3s</b>answers</div></div>
+    </div>
+    <div class="hero-r">
+      <div class="mock"><div class="mock-h"><i></i><i></i><i></i><span>ShopSense Assistant</span></div>
+        <div class="mm me">Laptop under 50000 for coding 💻</div>
+        <div class="mm bot d2">Here are my top picks under ₹50,000 👇</div>
+        <div class="mm pc2 d3"><span><svg class="pimg " viewBox="0 0 200 160"><use href="#a-laptop"/></svg></span><div><b>Aero 14 Ultrabook</b><small>₹1,010 under budget · 4.5★</small></div><em>₹48,990</em></div>
+        <div class="mm pc2 d4"><span><svg class="pimg " viewBox="0 0 200 160"><use href="#a-laptop"/></svg></span><div><b>StudyMate 11</b><small>₹18,010 under budget · 4.2★</small></div><em>₹31,990</em></div>
+      </div>
+      <div class="chipf f1">✓ Budget-aware</div><div class="chipf f2">⚡ Instant compare</div><div class="chipf f3">🛒 1-tap add</div>
+    </div>
+  </div>
+</section>
+<div class="marquee"><div class="track">{% for i in "12" %}<span>Zenith</span><span>Orbit</span><span>Nova</span><span>Stride</span><span>Sonic</span><span>Tempo</span><span>Hearth</span><span>Nimbus</span>{% endfor %}</div></div>
+
+<section class="wrap sec rv"><div class="sec-h"><div><h2>Browse by category</h2><span class="muted">Everything you need, one tap away</span></div></div>
+  <div class="bento">{% for c in categories %}<a class="tile t{{ forloop.counter }}" style="--h:{{ c.hue }}" href="?cat={{ c.id }}#shop"><svg class="pimg te" viewBox="0 0 200 160"><use href="#a-{{ c.art }}"/></svg><b>{{ c.category_name }}</b><small>{{ c.n }} products →</small></a>{% endfor %}</div></section>
+
+{% if picks %}<section class="wrap sec"><div class="sec-h rv"><div><h2>Picked for you</h2><span class="muted">Highest rated by our shoppers</span></div></div>
+  <div class="grid">{% for p in picks %}{% include "store/_card.html" %}{% endfor %}</div></section>{% endif %}
+
+<section class="wrap sec rv"><div class="deal"><div><span class="pill">✦ Not sure what to buy?</span><h2>Let ShopSense do the comparing for you.</h2><p>Ask “compare headphones” or “best phone under 15000” and get an instant side-by-side.</p></div><button class="btn light lg" data-ask="Which is the best phone under 15000?">Ask ShopSense now →</button></div></section>
+
+<section class="wrap sec rv"><div class="feats">
+  <div><span>💬</span><h3>Plain-language search</h3><p>No filter forms. Just type what you want.</p></div>
+  <div><span>🎯</span><h3>Budget-smart picks</h3><p>Every result respects your price limit.</p></div>
+  <div><span>🔒</span><h3>Safe & secure</h3><p>Hashed passwords, CSRF protection, ORM queries.</p></div>
+  <div><span>⚡</span><h3>One-tap checkout</h3><p>Add to cart straight from the chat.</p></div></div></section>
+{% endif %}
+
+<section class="wrap sec" id="shop">
+  <div class="sec-h rv"><div><h2>{% if q %}Results for “{{ q }}”{% else %}Shop all products{% endif %}</h2><span class="muted"><span id="shown">{{ products|length }}</span> products</span></div>
+    <form class="sort" method="get">{% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}{% if active_cat %}<input type="hidden" name="cat" value="{{ active_cat }}">{% endif %}
+      <select name="sort" onchange="this.form.submit()"><option value="">Sort: Featured</option><option value="price" {% if sort == 'price' %}selected{% endif %}>Price: Low → High</option><option value="-price" {% if sort == '-price' %}selected{% endif %}>Price: High → Low</option><option value="rating" {% if sort == 'rating' %}selected{% endif %}>Top rated</option></select></form></div>
+  <div class="shop">
+    <aside class="side"><h4>Categories</h4>
+      <a class="cat {% if not active_cat %}on{% endif %}" href="{% url 'home' %}#shop">🛍️ All</a>
+      {% for c in categories %}<a class="cat {% if active_cat == c.id %}on{% endif %}" href="?cat={{ c.id }}#shop">{{ c.icon }} {{ c.category_name }}<em>{{ c.n }}</em></a>{% endfor %}
+      <h4>Max price: <b id="pv">₹1,00,000</b></h4><input type="range" id="pr" min="500" max="100000" step="500" value="100000">
+      <h4>Minimum rating</h4><div class="rbtns"><button data-r="0" class="on">Any</button><button data-r="4">4★+</button><button data-r="4.5">4.5★+</button></div>
+      <button class="btn ghost sm block" data-ask="Help me choose a product">✦ Ask ShopSense for help</button></aside>
+    <div class="grid" id="pgrid">{% for p in products %}{% include "store/_card.html" %}{% empty %}<p class="empty">No products found. Try asking the assistant ✦</p>{% endfor %}</div>
+  </div>
+</section>
+
+{% if not q and not active_cat %}<section class="wrap sec rv"><div class="sec-h"><h2>Loved by shoppers</h2></div><div class="testi">
+  <blockquote>“I typed my budget and got three perfect laptops in seconds. No more endless filters.”<cite>— Riya S., Student</cite></blockquote>
+  <blockquote>“The comparison feature saved me an hour. Adding to cart from the chat is so smooth.”<cite>— Arjun M., Developer</cite></blockquote>
+  <blockquote>“Finally a shop that understands plain English. Clean, fast and easy to use.”<cite>— Priya D., Designer</cite></blockquote></div></section>{% endif %}
+{% endblock %}
