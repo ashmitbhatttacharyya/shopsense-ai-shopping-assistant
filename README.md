@@ -145,7 +145,3 @@ shopassist/
     ├── management/commands/seed.py     # Demo catalogue, users, reviews, orders, chat logs
     ├── templates/store/      # base, home, product, cart, orders, login, register, panel, _card, _sprite
     └── static/store/         # style.css, app.js
-
-Styling looks old after an update	Hard refresh with Ctrl + F5
-Want a fresh demo database	Delete db.sqlite3, then python manage.py migrate and python manage.py seed
-Voice 🎤 button missing	Use Chrome or Edge (Web Speech API)
