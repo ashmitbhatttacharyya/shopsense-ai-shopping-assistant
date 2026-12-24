@@ -145,3 +145,16 @@ shopassist/
     ├── management/commands/seed.py     # Demo catalogue, users, reviews, orders, chat logs
     ├── templates/store/      # base, home, product, cart, orders, login, register, panel, _card, _sprite
     └── static/store/         # style.css, app.js
+<img width="1901" height="962" alt="image" src="https://github.com/user-attachments/assets/d7dd18ad-1008-46d5-9190-edc80d7726e6" />
+<img width="1911" height="958" alt="image" src="https://github.com/user-attachments/assets/de9dab86-bace-4133-bbab-65049b5a481e" />
+<img width="1908" height="957" alt="image" src="https://github.com/user-attachments/assets/1406c60c-2061-4b04-8192-a1e9674b515d" />
+<img width="1901" height="965" alt="image" src="https://github.com/user-attachments/assets/041d905a-486c-4613-8345-22a0cb375506" />
+<img width="1898" height="958" alt="image" src="https://github.com/user-attachments/assets/4bcf5339-1e6e-4001-86a5-2596753015fd" />
+<img width="1915" height="962" alt="image" src="https://github.com/user-attachments/assets/90abc4f9-12be-4731-8c6b-c1087c2b8f5c" />
+<img width="1903" height="957" alt="image" src="https://github.com/user-attachments/assets/3b7c70e8-f5a9-4fb2-a1ef-356a2d7971e7" />
+
+
+
+
+
+
